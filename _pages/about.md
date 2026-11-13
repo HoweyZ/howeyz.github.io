@@ -10,7 +10,12 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-<p>My name is <strong>Haoyu Zhang</strong> (张皓宇). I am currently pursuing a Ph.D. in the Department of Computer Science at the College of Computing, City University of Hong Kong (September 2025 - present). I completed my undergraduate studies in Financial Mathematics at Zhongnan University of Economics and Law (September 2021 - June 2025). Since July 2026, I have been interning at Tencent, Shenzhen, focusing on AI Infra, including CUDA kernel development and optimization for large-scale model training and inference. My research interests include spatiotemporal data mining, graph neural networks, AI for science, and large language models.</p>
+<p>My name is <strong>Haoyu Zhang</strong> (张皓宇). I am currently pursuing a Ph.D. in the Department of Computer Science at the College of Computing, City University of Hong Kong (September 2025 - present). I completed my undergraduate studies in Financial Mathematics at Zhongnan University of Economics and Law (September 2021 - June 2025). Since July 2026, I have been interning at Tencent, Shenzhen, focusing on AI Infra, including CUDA kernel development and optimization for large-scale model training and inference. My research interests include spatiotemporal data mining, graph neural networks, AI for science, and large language models. A complete record of my research, publications, and experience is available in my curriculum vitae.</p>
+
+<p class="cv-entry" id="cv">
+  <button type="button" class="cv-btn cv-btn--solid" data-cv-open><i class="fas fa-file-alt"></i> Curriculum Vitae</button>
+  <a class="cv-btn" href="{{ site.baseurl }}/files/hyzhang.pdf" download="Haoyu_Zhang_CV.pdf"><i class="fas fa-download"></i> Download CV</a>
+</p>
 
 
 
@@ -116,3 +121,23 @@ redirect_from:
   <span id="busuanzi_container_site_pv" class="visitor-item" style="display:none;"><i class="fas fa-eye"></i> Total visits: <span id="busuanzi_value_site_pv"></span></span>
   <span id="busuanzi_container_site_uv" class="visitor-item" style="display:none;"><i class="fas fa-user"></i> Unique visitors: <span id="busuanzi_value_site_uv"></span></span>
 </div>
+
+<div class="cv-modal" id="cv-modal" hidden>
+  <div class="cv-modal__backdrop" data-cv-close></div>
+  <div class="cv-modal__dialog" role="dialog" aria-modal="true" aria-label="Curriculum Vitae of Haoyu Zhang" tabindex="-1">
+    <div class="cv-modal__head">
+      <span class="cv-modal__title"><i class="fas fa-file-pdf"></i> Curriculum Vitae<span class="cv-modal__meta">1 page · 222 KB · Updated November 2026</span></span>
+      <div class="cv-modal__actions">
+        <a class="cv-btn cv-btn--solid" href="{{ site.baseurl }}/files/hyzhang.pdf" download="Haoyu_Zhang_CV.pdf"><i class="fas fa-download"></i> Download</a>
+        <a class="cv-btn cv-btn--ghost" href="{{ site.baseurl }}/files/hyzhang.pdf" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> New Tab</a>
+        <button type="button" class="cv-modal__close" data-cv-close aria-label="Close">&times;</button>
+      </div>
+    </div>
+    <div class="cv-viewer" id="cv-viewer">
+      <img class="cv-page-img" data-src="{{ site.baseurl }}/images/cv-preview.png" alt="Curriculum Vitae of Haoyu Zhang" width="1131" height="1600">
+      <noscript><img class="cv-page-img" src="{{ site.baseurl }}/images/cv-preview.png" alt="Curriculum Vitae of Haoyu Zhang"></noscript>
+    </div>
+  </div>
+</div>
+
+<script src="{{ site.baseurl }}/assets/js/cv-modal.js" defer></script>
