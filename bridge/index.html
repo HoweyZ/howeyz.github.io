@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRIDGE — Known in Latent, Lost in Decoding: Full-Duplex Speech</title>
+  <meta name="description" content="Project page for Known in Latent, Lost in Decoding: The Representation-Execution Gap in Full-Duplex Speech. Interactive dual-track audio and synchronized transcript comparisons across MiniCPM-o 4.5, Freeze-Omni, Moshi, and Lychee-FD (13B)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-wordmark">BRIDGE</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">Full-Duplex Speech</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#top" data-i18n="nav_overview">Overview</a>
+        <a href="#cases" data-i18n="nav_cases">Audio Cases</a>
+        <a href="#method" data-i18n="nav_gap">Gap Anatomy</a>
+        <a href="#results" data-i18n="nav_results">Results</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="UI language">
+        <button class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Hero & Overview Plate -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-top">
+        <h1>
+          Known in Latent, Lost in Decoding:
+          <span class="subtitle-serif">The Representation–Execution Gap in <span class="nowrap">Full-Duplex</span> Speech</span>
+        </h1>
+        <div class="hero-authors">
+          <span>Haoyu Zhang<sup>1,2,3</sup></span>
+          <span>Jiajun Deng<sup>1</sup></span>
+          <span>Zongxian Yang<sup>2</sup></span>
+          <span>Zinco J<sup>5</sup></span>
+          <span>Yifan Zhang<sup>4*</sup></span>
+        </div>
+        <div class="hero-affils">
+          <sup>1</sup>Tencent &nbsp;&middot;&nbsp; <sup>2</sup>CityU, Hong Kong &nbsp;&middot;&nbsp; <sup>3</sup>SLAI &nbsp;&middot;&nbsp; <sup>4</sup>CityU, Dongguan &nbsp;&middot;&nbsp; <sup>5</sup>PKU
+        </div>
+        <p class="hero-sub">
+          Full-duplex spoken dialogue models fail in opposite directions across architectures and dialogue halves—stubborn talk-over versus blind-VAD cutoffs, timid <code>PAD</code> stalls versus indiscriminate distractor chatter. Probing frozen internal hidden states reveals that every turn-taking primitive is already separated at 0.91–0.999 AUROC. <strong>BRIDGE</strong> repairs the decoding interface across MiniCPM-o 4.5, Freeze-Omni, Moshi, and Lychee-FD (13B) without modifying backbone weights.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span data-i18n="hero_btn_cases">Audition 24 Cases</span>
+          </a>
+          <a class="btn" href="#method">
+            <span data-i18n="hero_btn_gap">Gap Anatomy</span>
+          </a>
+          <a class="btn" href="#results">
+            <span data-i18n="hero_btn_results">DuplexAct Results</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Figure 1 Gallery Plate -->
+      <figure class="plate-card hero-teaser">
+        <img class="zoomable" src="assets/fig_teaser_all_scenarios.png" alt="Figure 1: Cross-Architecture Joint Full-Success Overview of +BRIDGE vs Native Base across 4,691 DuplexAct Dialogues" />
+        <figcaption class="plate-caption">
+          <strong>Figure 1.</strong> End-to-end Joint Full-Success (J, %) across Model-Speaking (2,291 dialogues) and User-Speaking (2,400 dialogues) for MiniCPM-o 4.5, Freeze-Omni, Moshi, and Lychee-FD.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Interactive Dual-Track Audio + Text Case Studio -->
+  <section class="section" id="cases">
+    <div class="container">
+      <div class="section-header section-header-split">
+        <div class="section-header-main">
+          <span class="section-kicker" data-i18n="kicker_cases">Dual-Track Audio Studio</span>
+          <h2 class="section-title" data-i18n="title_cases">Audio &amp; Synchronized Transcript Comparisons</h2>
+          <p class="section-desc" data-i18n="desc_cases">
+            Listen to 24 paired full-duplex recordings across four architectures and both dialogue halves. Switch between Native and +BRIDGE at any timestamp, or click the waveform and transcript to seek.
+          </p>
+        </div>
+        <div class="stereo-key" aria-label="Stereo channel layout">
+          <span class="stereo-key-title" data-i18n="stereo_title">Stereo Field</span>
+          <div class="channel-legend">
+            <span class="ch-dot"><i class="ch-swatch" style="background:#6f6a61"></i><span data-i18n="ch_user">L · User</span></span>
+            <span class="ch-dot"><i class="ch-swatch" style="background:#9e5b66"></i><span data-i18n="ch_base">R · Native</span></span>
+            <span class="ch-dot"><i class="ch-swatch" style="background:#3f5d7d"></i><span data-i18n="ch_bridge">R · +BRIDGE</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural Tab, Scenario Guide & Filter Bar -->
+      <div class="studio-controls">
+        <div class="half-tabs" role="tablist">
+          <button class="half-tab active" type="button" role="tab" data-half="model_speaking">
+            <span class="half-tab-title" data-i18n="half1_title">Part I · Model-Speaking</span>
+            <span class="half-tab-num">12</span>
+          </button>
+          <button class="half-tab" type="button" role="tab" data-half="user_speaking">
+            <span class="half-tab-title" data-i18n="half2_title">Part II · User-Speaking</span>
+            <span class="half-tab-num">12</span>
+          </button>
+          <div class="filter-meta" id="filter-meta">12 / 12</div>
+        </div>
+
+        <div class="scenario-guide" id="scenario-guide" aria-label="Scenario definitions"></div>
+
+        <div class="filter-row">
+          <div class="filter-group" id="arch-filters"></div>
+          <div class="filter-group" id="cat-filters"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Dual-Track Case Cards -->
+      <div class="cases-list" id="cases-list"></div>
+    </div>
+  </section>
+
+  <!-- Method & Gap Anatomy Section -->
+  <section class="section" id="method">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="kicker_gap">Mechanistic Diagnosis &amp; Method</span>
+        <h2 class="section-title" data-i18n="title_gap">The Representation–Execution Gap &amp; BRIDGE Protocol</h2>
+        <p class="section-desc" data-i18n="desc_gap">
+          Because decoding errors invert polarity across architectures and dialogue halves, a single global speaking threshold cannot reconcile full-duplex turn control. BRIDGE reads frozen backbone hidden trajectories and drives lightweight, symmetric closed-loop state machines at each model's native boundary.
+        </p>
+      </div>
+
+      <div class="fig-tabs" role="tablist">
+        <button class="fig-tab active" type="button" data-fig="gap_part1">1. Model-Speaking Gap (Fig. 2)</button>
+        <button class="fig-tab" type="button" data-fig="gap_part2">2. User-Speaking Gap (Fig. 8)</button>
+        <button class="fig-tab" type="button" data-fig="framework">3. BRIDGE Unified Loop (Fig. 3)</button>
+      </div>
+
+      <figure class="plate-card fig-stage">
+        <img id="fig-display-img" class="zoomable" src="assets/fig_intro_decoder_gap.png" alt="BRIDGE Representation-Execution Gap and Architecture Diagram" />
+        <figcaption id="fig-display-cap" class="plate-caption">
+          <strong>Figure 2 · Model-Speaking Gap.</strong> Across all four architectures, frozen internal representations separate Yield cues from Hold-Floor cues at 0.911–0.995 AUROC (top), whereas native decoders collapse in opposite ways (bottom): stubborn <code>&lt;|speak|&gt;</code> inertia on MiniCPM-o 4.5, blind Silero-VAD cutoffs at 0.08s on Freeze-Omni, timid <code>PAD</code> drift on Moshi, and impulsive 0.40s <code>&lt;|sl|&gt;</code> drops on Lychee-FD (13B).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Quantitative Results Section -->
+  <section class="section" id="results">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker" data-i18n="kicker_results">DuplexAct Evaluation</span>
+        <h2 class="section-title" data-i18n="title_results">Quantitative Results Across 4,691 Dialogues</h2>
+        <p class="section-desc" data-i18n="desc_results">
+          Paired evaluation across four full-duplex architectures under 2-fold cross-validation, comparing each unmodified frozen backbone against +BRIDGE on identical input streams.
+        </p>
+      </div>
+
+      <!-- Table 1: Model-Speaking (Booktabs Plate) -->
+      <div class="table-plate">
+        <h3 class="table-title">Table 1 &middot; Model-Speaking Suite (2,291 Dialogues)</h3>
+        <div class="table-scroll">
+          <table class="results-tbl">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Recover I↑</th>
+                <th>Recover J↑</th>
+                <th>Direct Stop I↑</th>
+                <th>Direct Stop J↑</th>
+                <th>Hold-Floor I↑</th>
+                <th>Hold-Floor J↑</th>
+                <th>Median Lag↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-start">
+                <td>MiniCPM-o 4.5</td>
+                <td>52.7%</td><td>35.8%</td><td>100.0%</td><td>67.8%</td><td>68.2%</td><td>49.3%</td><td>2.61s</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>80.3% <span class="delta-up">+27.6</span></td><td>49.9% <span class="delta-up">+14.1</span></td><td>100.0%</td><td>77.8% <span class="delta-up">+10.0</span></td><td>66.3%</td><td>46.7%</td><td>1.75s <span class="delta-up">&minus;33%</span></td>
+              </tr>
+
+              <tr class="group-start">
+                <td>Freeze-Omni</td>
+                <td>63.9%</td><td>29.9%</td><td>100.0%</td><td>89.5%</td><td>48.2%</td><td>33.3%</td><td>0.33s</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>75.0% <span class="delta-up">+11.1</span></td><td>36.2% <span class="delta-up">+6.3</span></td><td>91.6%</td><td>77.6%</td><td>92.7% <span class="delta-up">+44.5</span></td><td>57.3% <span class="delta-up">+24.0</span></td><td>0.65s</td>
+              </tr>
+
+              <tr class="group-start">
+                <td>Moshi</td>
+                <td>40.5%</td><td>10.5%</td><td>98.1%</td><td>66.7%</td><td>44.8%</td><td>32.9%</td><td>1.84s</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>41.1%</td><td>13.1% <span class="delta-up">+2.6</span></td><td>100.0%</td><td>85.2% <span class="delta-up">+18.5</span></td><td>80.2% <span class="delta-up">+35.4</span></td><td>58.5% <span class="delta-up">+25.6</span></td><td>1.34s <span class="delta-up">&minus;27%</span></td>
+              </tr>
+
+              <tr class="group-start">
+                <td>Lychee-FD (13B)</td>
+                <td>74.4%</td><td>23.1%</td><td>100.0%</td><td>62.4%</td><td>86.5%</td><td>47.8%</td><td>0.70s</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>68.2%</td><td>23.6% <span class="delta-up">+0.5</span></td><td>94.6%</td><td>63.4% <span class="delta-up">+1.0</span></td><td>92.2% <span class="delta-up">+5.7</span></td><td>50.7% <span class="delta-up">+2.9</span></td><td>1.05s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table 2: User-Speaking (Booktabs Plate) -->
+      <div class="table-plate">
+        <h3 class="table-title">Table 2 &middot; User-Speaking Suite (2,400 Dialogues, Causal Protocol)</h3>
+        <div class="table-scroll">
+          <table class="results-tbl">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>SHIELD AUROC</th>
+                <th>Turn-Taking I↑</th>
+                <th>Interrupt I↑</th>
+                <th>Ignore I↑</th>
+                <th>Wait I↑</th>
+                <th>Overall I↑</th>
+                <th>Overall J↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-start">
+                <td>MiniCPM-o 4.5</td>
+                <td>0.4674</td><td>31.8%</td><td>2.8%</td><td>66.5%</td><td>96.8%</td><td>45.1%</td><td>29.0%</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>0.9857</td><td>36.3% <span class="delta-up">+4.5</span></td><td>26.0% <span class="delta-up">+23.2</span></td><td>93.2% <span class="delta-up">+26.7</span></td><td>98.0%</td><td>55.2% <span class="delta-up">+10.1</span></td><td>34.0% <span class="delta-up">+5.0</span></td>
+              </tr>
+
+              <tr class="group-start">
+                <td>Freeze-Omni</td>
+                <td>0.4698</td><td>20.7%</td><td>11.2%</td><td>22.5%</td><td>52.2%</td><td>24.3%</td><td>9.2%</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>0.9777</td><td>28.7% <span class="delta-up">+8.0</span></td><td>9.8%</td><td>98.0% <span class="delta-up">+75.5</span></td><td>95.8% <span class="delta-up">+43.6</span></td><td>49.2% <span class="delta-up">+24.9</span></td><td>21.7% <span class="delta-up">+12.5</span></td>
+              </tr>
+
+              <tr class="group-start">
+                <td>Moshi</td>
+                <td>0.4835</td><td>22.7%</td><td>0.0%</td><td>29.2%</td><td>49.7%</td><td>28.5%</td><td>10.4%</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>0.9989</td><td>24.0% <span class="delta-up">+1.3</span></td><td>1.8% <span class="delta-up">+1.8</span></td><td>78.2% <span class="delta-up">+49.0</span></td><td>52.3% <span class="delta-up">+2.6</span></td><td>38.1% <span class="delta-up">+9.6</span></td><td>15.8% <span class="delta-up">+5.4</span></td>
+              </tr>
+
+              <tr class="group-start">
+                <td>Lychee-FD (13B)</td>
+                <td>0.6700</td><td>73.3%</td><td>10.0%</td><td>44.0%</td><td>71.0%</td><td>49.1%</td><td>22.2%</td>
+              </tr>
+              <tr class="row-bridge">
+                <td class="indent-row">+ BRIDGE</td>
+                <td>0.9932</td><td>75.0% <span class="delta-up">+1.7</span></td><td>23.2% <span class="delta-up">+13.2</span></td><td>54.8% <span class="delta-up">+10.8</span></td><td>71.8%</td><td>53.8% <span class="delta-up">+4.7</span></td><td>24.1% <span class="delta-up">+1.8</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quadrant Attribution Visuals -->
+      <div class="quad-grid">
+        <figure class="plate-card quad-card">
+          <img class="zoomable" src="assets/fig_quadrant_active.png" alt="Part I Active-Speaker Four-Quadrant Causal Attribution" />
+          <figcaption class="plate-caption">
+            <strong>Part I · Causal Attribution (Fig. 14).</strong> Yield rescues (Q1b) and blind-VAD / anti-stall hold rescues (Q4b) relative to Q3 broken holds (0.1%–2.1%).
+          </figcaption>
+        </figure>
+        <figure class="plate-card quad-card">
+          <img class="zoomable" src="assets/fig_quadrant_userspeak.png" alt="Part II User-Speaking Four-Quadrant Causal Attribution" />
+          <figcaption class="plate-caption">
+            <strong>Part II · Causal Attribution (Fig. 13).</strong> Full accounting across 2,400 User-Speaking dialogues, separating wake rescues (Q1b) and shield rescues (Q4b) from Q3 breaks (0.1%–0.5%).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      BRIDGE &middot; Known in Latent, Lost in Decoding
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Figures -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed Figure">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="Zoomed paper figure" />
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
